@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELCOME TO MY WEBSITE BITCH</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Button by Jethro Aviel Sales</h1>
+        <div class="button-container">
+            <h2>Press me!</h2>
+            
+            <!-- Audio element -->
+            <audio id="myAudio">
+                <source src="alexis-texas.mp3" type="audio/mp3">
+            </audio>
+
+            <!-- No onclick here! We'll handle it securely via JavaScript -->
+            <button id="trollButton">Play Sound</button>
+        </div>
+    </div>
+
+    <!-- JavaScript handles the click automatically -->
+    <script>
+        // Wait for the page to load, then attach the click event directly
+        document.getElementById("trollButton").addEventListener("click", function() {
+            var audio = document.getElementById("myAudio");
+            audio.volume = 1.0; // Max volume (100%)
+            
+            var playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    console.log("Audio playing successfully!");
+                }).catch(error => {
+                    console.error("Playback failed:", error);
+                    alert("Audio error: Make sure 'alexis-texas.mp3' is in the folder!");
+                });
+            }
+        });
+    </script>
+</body>
+</html>
