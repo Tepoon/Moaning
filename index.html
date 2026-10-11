@@ -4,25 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WELCOME TO MY WEBSITE BITCH</title>
+    <!-- Import VT323 pixel font -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <!-- Link to the external CSS file -->
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="wrapper">
-        <h1>Made by Jethro Sales</h1>
-        <div class="button-container">
-            <!-- Audio element -->
-            <audio id="myAudio">
-                <source src="alexis-texas.mp3" type="audio/mp3">
-            </audio>
 
-            <!-- No onclick here! We'll handle it securely via JavaScript -->
-            <button id="trollButton">Play Sound</button>
+    <!-- Flipper Zero Physical Device Wrapper -->
+    <div class="flipper-case">
+        
+        <!-- LCD Screen Wrapper -->
+        <div class="wrapper">
+            <h1>Made by Jethro Sales</h1>
+            <div class="button-container">
+                <!-- Audio element -->
+                <audio id="myAudio">
+                    <source src="alexis-texas.mp3" type="audio/mp3">
+                </audio>
+
+                <!-- Play Sound Button styled like a Flipper menu item -->
+                <button id="trollButton">Play Sound</button>
+            </div>
         </div>
+
+        <!-- Physical D-Pad / Controls Below Screen -->
+        <div class="flipper-controls">
+            <div class="ctrl-btn btn-up">▲</div>
+            <div class="ctrl-btn btn-left">◀</div>
+            <div class="ctrl-btn btn-ok">OK</div>
+            <div class="ctrl-btn btn-right">▶</div>
+            <div class="ctrl-btn btn-down">▼</div>
+        </div>
+
     </div>
 
     <!-- JavaScript handles the click automatically -->
     <script>
-        // Wait for the page to load, then attach the click event directly
         document.getElementById("trollButton").addEventListener("click", function() {
             var audio = document.getElementById("myAudio");
             audio.volume = 1.0; // Max volume (100%)
