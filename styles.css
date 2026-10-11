@@ -1,125 +1,127 @@
 body {
-            margin: 0;
-            padding: 0;
-            background-color: #1a1a1a;
-            font-family: 'VT323', monospace;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            color: #2b3323;
-        }
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a;
+    font-family: 'VT323', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #2b3323;
+}
 
-        /* Flipper Zero Device Shell */
-        .flipper-case {
-            background-color: #ff8c00;
-            padding: 24px 20px;
-            border-radius: 36px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.4);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            border: 4px solid #d97700;
-        }
+/* Flipper Zero Device Shell */
+.flipper-case {
+    background-color: #ff8c00;
+    padding: 28px 24px 20px 24px;
+    border-radius: 36px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 4px solid #d97700;
+}
 
-        /* Screen Wrapper (LCD) */
-        .wrapper {
-            background-color: #8fa17a; /* Classic Flipper LCD green/yellow tint */
-            border: 4px solid #2b3323;
-            border-radius: 6px;
-            width: 256px;
-            height: 128px;
-            padding: 10px;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            box-shadow: inset 0 0 10px rgba(43, 51, 35, 0.3);
-            overflow: hidden;
-        }
+/* Screen Wrapper (LCD) */
+.wrapper {
+    background-color: #8fa17a; /* Classic Flipper LCD green/yellow tint */
+    border: 4px solid #2b3323;
+    border-radius: 6px;
+    width: 256px;
+    height: 128px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(43, 51, 35, 0.3);
+    overflow: hidden;
+}
 
-        h1 {
-            font-size: 1.4rem;
-            margin: 0;
-            color: #2b3323;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-bottom: 2px dashed #2b3323;
-            padding-bottom: 4px;
-        }
+h1 {
+    font-size: 1.3rem;
+    margin: 0;
+    color: #2b3323;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px dashed #2b3323;
+    padding-bottom: 4px;
+    text-align: center;
+}
 
-        .button-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
+.button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
 
-        h2 {
-            margin: 0;
-            font-size: 1.2rem;
-            color: #2b3323;
-        }
+h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #2b3323;
+}
 
-        /* Flipper Menu Button Style */
-        button {
-            background: #8fa17a;
-            border: 2px solid #2b3323;
-            padding: 4px 16px;
-            font-family: 'VT323', monospace;
-            font-size: 1.3rem;
-            color: #2b3323;
-            border-radius: 4px;
-            cursor: pointer;
-            width: 100%;
-            text-align: center;
-            letter-spacing: 1px;
-            transition: none;
-        }
+/* Flipper Menu Button Style */
+button#trollButton {
+    background: #8fa17a;
+    border: 2px solid #2b3323;
+    padding: 4px 16px;
+    font-family: 'VT323', monospace;
+    font-size: 1.3rem;
+    color: #2b3323;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    letter-spacing: 1px;
+    transition: none;
+}
 
-        /* Flipper Selection State (Inverted Colors) */
-        button:hover, button:focus {
-            background: #2b3323;
-            color: #8fa17a;
-            outline: none;
-        }
+/* Flipper Selection State (Inverted Colors) */
+button#trollButton:hover, button#trollButton:focus {
+    background: #2b3323;
+    color: #8fa17a;
+    outline: none;
+}
 
-        button:active {
-            background: #2b3323;
-            color: #8fa17a;
-        }
+button#trollButton:active {
+    background: #2b3323;
+    color: #8fa17a;
+}
 
-        /* Simulated Flipper D-Pad / Navigation footer */
-        .flipper-controls {
-            display: grid;
-            grid-template-columns: repeat(3, 35px);
-            grid-template-rows: repeat(3, 35px);
-            gap: 4px;
-            margin-top: 20px;
-        }
+/* Simulated Flipper D-Pad / Navigation footer */
+.flipper-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 35px);
+    grid-template-rows: repeat(3, 35px);
+    gap: 4px;
+    margin-top: 20px;
+}
 
-        .ctrl-btn {
-            background: #333;
-            border: 2px solid #222;
-            border-radius: 6px;
-            color: #ff8c00;
-            font-family: 'VT323', monospace;
-            font-size: 1rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            box-shadow: 0 4px 0 #111;
-        }
+.ctrl-btn {
+    background: #333;
+    border: 2px solid #222;
+    border-radius: 6px;
+    color: #ff8c00;
+    font-family: 'VT323', monospace;
+    font-size: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #111;
+    user-select: none;
+}
 
-        .ctrl-btn:active {
-            transform: translateY(2px);
-            box-shadow: 0 2px 0 #111;
-        }
+.ctrl-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #111;
+}
 
-        .btn-up { grid-column: 2; grid-row: 1; }
-        .btn-left { grid-column: 1; grid-row: 2; }
-        .btn-ok { grid-column: 2; grid-row: 2; background: #2b3323; color: #8fa17a; border-radius: 50%; font-size: 0.8rem;}
-        .btn-right { grid-column: 3; grid-row: 2; }
-        .btn-down { grid-column: 2; grid-row: 3; }
+.btn-up { grid-column: 2; grid-row: 1; }
+.btn-left { grid-column: 1; grid-row: 2; }
+.btn-ok { grid-column: 2; grid-row: 2; background: #2b3323; color: #8fa17a; border-radius: 50%; font-size: 0.8rem;}
+.btn-right { grid-column: 3; grid-row: 2; }
+.btn-down { grid-column: 2; grid-row: 3; }
