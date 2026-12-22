@@ -4,31 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WELCOME TO MY WEBSITE BITCH</title>
-    <!-- Import VT323 pixel font -->
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
-    <!-- Link to the external CSS file -->
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- Flipper Zero Physical Device Wrapper -->
     <div class="flipper-case">
-        
-        <!-- LCD Screen Wrapper -->
         <div class="wrapper">
             <h1>Made by Jethro Sales</h1>
             <div class="button-container">
-                <!-- Audio element (removed 'muted') -->
                 <audio id="myAudio" autoplay loop>
                     <source src="alexis-texas.mp3" type="audio/mp3">
                 </audio>
 
-                <!-- Play Sound Button styled like a Flipper menu item -->
                 <button id="trollButton">Press if you are pogi</button>
             </div>
         </div>
 
-        <!-- Physical D-Pad / Controls Below Screen -->
         <div class="flipper-controls">
             <div class="ctrl-btn btn-up">▲</div>
             <div class="ctrl-btn btn-left">◀</div>
@@ -41,7 +33,7 @@
 
     <script>
         var audio = document.getElementById("myAudio");
-        audio.volume = 1.0; // Max volume (100%)
+        audio.volume = 1.0;
 
         function playAudio() {
             audio.muted = false;
@@ -56,15 +48,12 @@
             }
         }
 
-        // 1. Try to play immediately when the page loads
         window.addEventListener("load", playAudio);
 
-        // 2. Fallback: if the browser blocked autoplay, play on the first click/tap/key anywhere
         document.addEventListener("click", playAudio, { once: true });
         document.addEventListener("touchstart", playAudio, { once: true });
         document.addEventListener("keydown", playAudio, { once: true });
 
-        // 3. Keep the button working as well
         document.getElementById("trollButton").addEventListener("click", playAudio);
     </script>
 </body>
