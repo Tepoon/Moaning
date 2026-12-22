@@ -18,8 +18,8 @@
         <div class="wrapper">
             <h1>Made by Jethro Sales</h1>
             <div class="button-container">
-                <!-- Audio element -->
-                <audio id="myAudio">
+                <!-- Audio element (removed 'muted') -->
+                <audio id="myAudio" autoplay loop controls>
                     <source src="alexis-texas.mp3" type="audio/mp3">
                 </audio>
 
@@ -39,23 +39,33 @@
 
     </div>
 
-    <!-- JavaScript handles the click automatically -->
     <script>
-        document.getElementById("trollButton").addEventListener("click", function() {
-            var audio = document.getElementById("myAudio");
-            audio.volume = 1.0; // Max volume (100%)
-            
+        var audio = document.getElementById("myAudio");
+        audio.volume = 1.0; // Max volume (100%)
+
+        function playAudio() {
+            audio.muted = false;
             var playPromise = audio.play();
 
             if (playPromise !== undefined) {
-                playPromise.then(_ => {
+                playPromise.then(function() {
                     console.log("Audio playing successfully!");
-                }).catch(error => {
-                    console.error("Playback failed:", error);
-                    alert("Audio error: Make sure 'alexis-texas.mp3' is in the folder!");
+                }).catch(function(error) {
+                    console.warn("Autoplay blocked by browser. Waiting for user interaction...");
                 });
             }
-        });
+        }
+
+        // 1. Try to play immediately when the page loads
+        window.addEventListener("load", playAudio);
+
+        // 2. Fallback: if the browser blocked autoplay, play on the first click/tap/key anywhere
+        document.addEventListener("click", playAudio, { once: true });
+        document.addEventListener("touchstart", playAudio, { once: true });
+        document.addEventListener("keydown", playAudio, { once: true });
+
+        // 3. Keep the button working as well
+        document.getElementById("trollButton").addEventListener("click", playAudio);
     </script>
 </body>
 </html>
